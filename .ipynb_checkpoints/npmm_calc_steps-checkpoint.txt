@@ -1,0 +1,41 @@
+https://www.nature.com/articles/s41612-022-00317-8#Sec8
+
+Singular value decomposition but call it MCA to avoid confusion
+
+MCA aims to identify pairs of patterns that explain a maximum fraction of covariance among two space-time datasets
+
+For all points in the spatial dimensions of first dataset, MCA calculates temporal covariance with all points in second dataset
+
+Resulting matrix subjected to an eigenvalue decomp that identifies spatial pattern by explaining largest fraction of covariance
+
+Temporal expansion coefficients obtained by projecting the spatial patterns onto the datasets
+
+Summarized steps:
+1. Take SST and 10m wind in analysis region (175E to 95W, 21S to 32N)
+Tos, sfcwind? (or zonal and meridional?)
+
+2. Mask out land points
+
+3. Calculate anomalies of all fields (tos.groupby(‘time.month’)-tos.groupby(‘time.month.mean()))
+
+4. Remove linear trend from all fields.
+Tos_anom - tos_anom.mean(‘member’)
+
+5. Regress out the cold tongue index, a measure of ENSO activity. Defined as SST averaged over 180-90W,6S to 6N
+What does it mean to “regress out” the cold tongue index?
+Tos_anom - CTI
+
+6. CAlculate MCA between SST on one side and zonal/meridional surface wind components on other
+MCA = maximum covariance analysis
+
+https://atmos.washington.edu/~breth/classes/AS552/lect/lect22.pdf mathematical setup of MCA
+https://pyxmca.readthedocs.io/en/latest/#what-is-mca 
+
+7. Repeat steps 1-5 but use entire available period. Project spatial pattern of first MCA mode onto SST time series to obtain temperature PMM index (PMM T). Projecting TS of wind components onto first MCA mode yields PMM wind index
+
+T is recommended
+
+https://www.aos.wisc.edu/dvimont/MModes/Home.html 
+
+"we use 0.75 standard deviations (s.d.) of the FMA0 averaged NPMM index as a threshold to define NPMM events."(https://journals.ametsoc.org/view/journals/clim/37/7/JCLI-D-23-0448.1.pdf)
+
